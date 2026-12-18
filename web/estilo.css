@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+  --fondo: #f6f8f9; --panel: #fff; --borde: #dbe2e6; --tinta: #16202a; --tenue: #5b6873;
+  --acento: #0b5f8f; --sobre-acento: #fff; --error: #a51c30;
+  --uno: #2a78d6; --dos: #eb6834; --regla: #e3e8eb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1418; --panel: #182026; --borde: #2d3942; --tinta: #e7edf1; --tenue: #9fadb8;
+    --acento: #6cbbe8; --sobre-acento: #0f1418; --error: #f58a9b;
+    --uno: #3987e5; --dos: #d95926; --regla: #2d3942;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 1rem/1.55 system-ui, sans-serif; }
+header, main, footer { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2.5rem; }
+header p, .texto p { max-width: 44rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.1rem; margin: 0; }
+a { color: var(--acento); }
+.fila { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin: 1rem 0 .75rem; }
+label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; font-size: .88rem; color: var(--tenue); max-width: 100%; }
+label.marca { display: flex; align-items: center; gap: .4rem; min-height: 2.6rem; color: var(--tinta); }
+select, button, input { font: inherit; font-size: .95rem; color: var(--tinta); background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: .5rem .75rem; max-width: 100%; }
+input[type=number] { width: 10.5rem; }
+input[type=checkbox] { accent-color: var(--acento); width: 1.1rem; height: 1.1rem; }
+button { cursor: pointer; }
+#evolucionar { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 600; }
+summary { cursor: pointer; color: var(--acento); width: max-content; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+#estado { min-height: 1.6rem; margin: .75rem 0; color: var(--tenue); }
+#estado.error { color: var(--error); font-weight: 600; }
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 1rem 1.1rem; min-width: 0; }
+.cuadro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.sub { margin: .1rem 0 .6rem; color: var(--tenue); font-size: .9rem; }
+.clave { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding: 0; margin: .6rem 0 0; font-size: .88rem; color: var(--tenue); }
+.clave i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+table { width: 100%; border-collapse: collapse; margin-top: .6rem; font-size: .92rem; }
+th, td { text-align: right; padding: .3rem .25rem; border-bottom: 1px solid var(--borde); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--tenue); font-weight: 500; }
+.texto { margin: 2rem 0; }
+.texto h2 { margin-top: 1.5rem; }
+footer { padding-bottom: 2.5rem; }
+.uno, .coopera { --c: var(--uno); }
+.dos, .traiciona { --c: var(--dos); }
+.clave i { background: var(--c); }
+.ancho { margin-top: 1rem; }
+.desliza { overflow-x: auto; }
+.grafica { position: relative; margin-top: .6rem; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--tenue); font-size: 12px; }
+.regla { stroke: var(--regla); }
+.serie { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
+.cursor { stroke: var(--tenue); }
+.punto { fill: var(--c); stroke: var(--panel); stroke-width: 2; }
+.globo { position: absolute; top: 0; pointer-events: none; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: .35rem .6rem; font-size: .85rem; white-space: nowrap; box-shadow: 0 2px 8px #0002; }
+.globo i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: .35rem; }
+#maquina svg { max-width: 420px; margin: 0 auto; }
+#maquina .desliza { max-height: 22rem; }
+.flecha { fill: none; stroke: var(--tenue); stroke-width: 1.5; }
+.nodo circle { fill: var(--panel); stroke: var(--c); stroke-width: 3; }
+.nodo.actual circle { fill: var(--c); fill-opacity: .25; stroke-width: 5; }
+#maquina .nodo text { fill: var(--tinta); font-size: 16px; font-weight: 700; }
+#maquina .rotulo { fill: var(--tinta); font-size: 13px; paint-order: stroke; stroke: var(--panel); stroke-width: 5px; }
+#juego .fila { margin: .6rem 0; }
+.jugada { border: 2px solid var(--c); font-weight: 600; min-width: 8rem; }
+#ultima { min-height: 1.6rem; margin: .5rem 0; }
+#historia { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .75rem; }
+#historia span { width: 22px; border-radius: 4px; overflow: hidden; font-size: 11px; line-height: 20px; text-align: center; font-weight: 700; }
+#historia b { display: block; border: 2px solid var(--c); border-radius: 4px; line-height: 17px; margin-bottom: 2px; }
+@media (max-width: 800px) { .cuadro { grid-template-columns: minmax(0, 1fr); } }

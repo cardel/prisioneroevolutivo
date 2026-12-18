@@ -1,0 +1,12 @@
+#pragma once
+#include <vector>
+#include <iostream>
+template <class T> class QVector : public std::vector<T> {
+public:
+    void append(const T &x) { this->push_back(x); }
+    QVector &operator<<(const T &x) { this->push_back(x); return *this; }
+    int size() const { return (int)std::vector<T>::size(); }
+    void insert(int i, const T &x) { std::vector<T>::insert(this->begin() + i, x); }
+    void replace(int i, const T &x) { (*this)[i] = x; }
+    void remove(int i, int n = 1) { this->erase(this->begin() + i, this->begin() + i + n); }
+};

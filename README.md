@@ -7,6 +7,23 @@ Proyecto final de Prisionero Evolutivo. Curso Vida Artificial.
 - Victor Alberto Romero
 - Carlos Andres Delgado
 
+## Página
+
+<https://cardel.github.io/prisioneroevolutivo/> corre el algoritmo en el navegador, dibuja la mejor máquina y deja jugar contra ella. Está en `web/`, sin dependencias: `python3 -m http.server -d web` la sirve en local.
+
+`web/modelo.js` es el mismo algoritmo de `PrisioneroEvolutivo/`. `node --test "pruebas/*.test.mjs"` compila el C++ original con g++, sin Qt, y comprueba que las dos versiones dan las mismas máquinas y ganancias en cada generación cuando parten de la misma semilla.
+
+### La ganancia entre generaciones
+
+El C++ no reinicia la ganancia de los sobrevivientes. El reinicio estaba en `cruzarJugadores`, que se dejó de llamar en marzo de 2014. Las copias empiezan en cero y compiten contra jugadores que suman todas las generaciones anteriores. Con 500 generaciones y las semillas 1 a 40:
+
+| Regla | Más del 80 % de cooperación | Menos del 20 % |
+|---|---|---|
+| Reiniciar en cada generación (la de la página) | 29 | 10 |
+| Acumular, como en el C++ | 0 | 0 |
+
+La página trae las dos reglas. La ganancia acumulada también desborda el `int` en corridas largas, como las 5.000 generaciones que el programa usa por defecto.
+
 # Notas
 
 ## Implementado:

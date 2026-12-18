@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisionero evolutivo: estrategias que aprenden a cooperar</title>
+<meta name="description" content="Un algoritmo genético evoluciona estrategias para el dilema del prisionero iterado. Corre en el navegador y se puede jugar contra la mejor.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='5' cy='8' r='4.5' fill='%232a78d6'/><circle cx='11' cy='8' r='4.5' fill='%23eb6834' fill-opacity='.9'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="pagina.js"></script>
+</head>
+<body>
+<header>
+  <h1>Prisionero evolutivo</h1>
+  <p>Dos jugadores deciden a la vez si cooperan o traicionan. Traicionar paga más en una ronda, pero si se encuentran muchas veces, la traición se puede cobrar. Aquí compite una población de máquinas al azar: las que más ganan se copian, algunas mutan y vuelven a jugar.</p>
+</header>
+<main>
+<form id="formulario" novalidate>
+  <div class="fila">
+    <label>Semilla<input id="semilla" type="number" min="0" max="999999" value="1"></label>
+    <label>Generaciones<input id="generaciones" type="number" min="1" max="5000"></label>
+    <button id="evolucionar" type="submit">Evolucionar</button>
+    <button id="otra" type="button">Otra semilla</button>
+    <button id="pausa" type="button" hidden>Pausar</button>
+  </div>
+  <details>
+    <summary>Cambiar las reglas</summary>
+    <div class="fila">
+      <label>Traiciono y coopera (T)<input id="T" type="number" min="-100" max="100"></label>
+      <label>Cooperamos los dos (R)<input id="R" type="number" min="-100" max="100"></label>
+      <label>Traicionamos los dos (P)<input id="P" type="number" min="-100" max="100"></label>
+      <label>Coopero y traiciona (S)<input id="S" type="number" min="-100" max="100"></label>
+    </div>
+    <div class="fila">
+      <label>Jugadores<input id="jugadores" type="number" min="4" max="100"></label>
+      <label>Rondas por partida<input id="rondas" type="number" min="1" max="500"></label>
+      <label>Estados iniciales, máx.<input id="estados" type="number" min="1" max="200"></label>
+      <label>Sobreviven (%)<input id="sobreviven" type="number" min="25" max="95"></label>
+      <label>Mutaciones (%)<input id="mutacion" type="number" min="0" max="100"></label>
+      <label class="marca"><input id="acumular" type="checkbox"> Acumular la ganancia, como en 2014</label>
+    </div>
+  </details>
+</form>
+<p id="estado" role="status"></p>
+
+<div class="cuadro">
+  <section class="panel">
+    <h2>Cooperación</h2>
+    <p class="sub">Porcentaje de jugadas en las que se coopera</p>
+    <div id="cooperacion" class="grafica"></div>
+  </section>
+  <section class="panel">
+    <h2>Ganancia por ronda</h2>
+    <ul class="clave"><li><i class="uno"></i>Promedio</li><li><i class="dos"></i>La mejor máquina</li></ul>
+    <div id="ganancia" class="grafica"></div>
+  </section>
+  <section class="panel">
+    <h2>La mejor máquina: <span id="nombre"></span></h2>
+    <p class="sub" id="detalle"></p>
+    <div id="maquina"></div>
+    <ul class="clave"><li><i class="coopera"></i>C, coopera</li><li><i class="traiciona"></i>T, traiciona</li><li>Cada flecha dice qué jugó el oponente</li></ul>
+  </section>
+  <section class="panel" id="juego">
+    <h2>Jugar contra ella</h2>
+    <div class="fila">
+      <label>Oponente<select id="oponente"></select></label>
+      <button id="reiniciar" type="button">Empezar de nuevo</button>
+    </div>
+    <div class="fila">
+      <button class="jugada coopera" type="button" data-jugada="1">Cooperar</button>
+      <button class="jugada traiciona" type="button" data-jugada="0">Traicionar</button>
+    </div>
+    <p id="ultima" role="status"></p>
+    <table id="marcador"><thead><tr><th></th><th>Total</th><th>Por ronda</th></tr></thead><tbody></tbody></table>
+    <div id="historia" role="img"></div>
+  </section>
+</div>
+
+<section class="panel ancho">
+  <h2>La mejor contra las estrategias clásicas</h2>
+  <p class="sub">Ganancia por ronda de cada una en una partida</p>
+  <div class="desliza"><table id="clasicas"><thead><tr><th>Estrategia</th><th>La mejor</th><th>La clásica</th><th>Cooperación</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="texto">
+  <h2>Cómo evolucionan</h2>
+  <p>Cada jugador es una máquina de estados finitos: el estado dice qué juega, y la respuesta del oponente decide a cuál pasa. En cada generación juegan todos contra todos. Sobrevive el 60 % con mayor ganancia, con un premio pequeño para las máquinas de menos estados, y los puestos libres se llenan con copias de los sobrevivientes. Después muta el 10 %.</p>
+  <p>El final depende de la semilla. Con los valores iniciales, 29 de las semillas 1 a 40 terminan cooperando en más del 80 % de las jugadas tras 500 generaciones, y 10 terminan por debajo del 20 %.</p>
+  <h2>La regla de 2014</h2>
+  <p>El programa original no reinicia la ganancia entre generaciones. Los sobrevivientes suman lo de todas las anteriores y las copias empiezan en cero, así que pocas veces los desplazan. Con esa regla, ninguna de las 40 semillas pasa del 80 % de cooperación. Se puede activar en <em>Cambiar las reglas</em>.</p>
+</section>
+</main>
+<footer><p>Proyecto del curso Vida Artificial, 2014, de Carlos Andrés Delgado y Víctor Alberto Romero. <a href="https://github.com/cardel/prisioneroevolutivo">Código en C++, informe y página</a>.</p></footer>
+</body>
+</html>
