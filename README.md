@@ -4,8 +4,8 @@ Prisionero Evolutivo
 Proyecto final de Prisionero Evolutivo. Curso Vida Artificial.
 
 ## Creado por:
-- Victor Alberto Romero
-- Carlos Andres Delgado
+- [Victor Alberto Romero](https://github.com/vialrogo)
+- [Carlos Andres Delgado](https://github.com/cardel)
 
 ## Página
 
